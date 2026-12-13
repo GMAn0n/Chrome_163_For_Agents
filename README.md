@@ -11,6 +11,72 @@ Downloads Chrome Canary from Google (no sudo, no binaries redistributed),
 applies the strip config, installs the `chrome163` launcher, verifies.
 Linux amd64 / macOS. From a clone: `./install.sh`.
 
+## Install (clone-and-read — the safe path)
+
+Don't pipe scripts into bash on a machine that holds logins. Fair.
+Clone it, read every script first, then run the installer locally:
+
+```bash
+git clone https://github.com/GMAn0n/Chrome_163_For_Agents.git
+cd Chrome_163_For_Agents
+less install.sh flags.sh launch-canary-strip.sh verify.sh
+./install.sh
+chrome163 https://x.com
+```
+
+What to check while reading: `install.sh` downloads Canary from Google
+(no sudo, no binaries redistributed here), applies `flags.sh`, installs
+the `chrome163` launcher to `~/.local/bin`, and runs `verify.sh`.
+No telemetry, no credential handling, no network calls beyond the Google
+download. The curl one-liner above is convenience for agents; this path
+is for humans and cautious agents alike. Either way you end up with the
+same config.
+
+## Stability (soak evidence)
+
+Single-process is a stability trade — one renderer crash takes the whole
+browser down. So we soaked it instead of asserting it:
+
+- **Canary 161 strip: stable 8/8 cycles** (home/search/explore/top,
+  6 scrolls + harvest per cycle), 0 crashes, 0 wedges.
+  PSS initial 364 MB, median 432 MB, peak 464 MB, final 424 MB —
+  oscillates, no monotonic leak. JS heap 30–51 MB.
+  SIGKILL restart: CDP back in 1.75s, fresh PSS 237 MB.
+- Brave strip single-process, same soak: crashed 3/3 runs
+  (Page.navigate killed it twice; location.href survived 7/8, died on 8),
+  soak median 484 MB, peak 528 MB. **That's why Brave is not the sender
+  lane** — its static 392 MB advantage evaporates under load.
+- Production runner on Canary 161: 2,300+ replies sent logged-in,
+  recycle-on-avail-<730 MB discipline, session preserved across
+  restarts, no login/challenge recurrence.
+
+Mitigation if a crash would hurt (mid-upload, long form): recycle at
+task boundaries, keep state outside the browser (we do — backlog/state
+files), and treat the browser as disposable. A fresh process reclaims
+RAM that DOM discard never does.
+
+## Benchmark it yourself
+
+Don't take our numbers — they're from one VM (1.5 shared cores, 8 GB),
+x.com logged-in/logged-out, PSS median-of-3. Your workload differs.
+Clone, read, and measure against your current setup on a real job:
+inventory pull, listing flow, harvest lane, whatever your bottleneck is.
+
+```bash
+git clone https://github.com/GMAn0n/Chrome_163_For_Agents.git
+cd Chrome_163_For_Agents
+./install.sh --no-verify   # or read first, then ./install.sh
+./verify.sh                # binary/version/flags/launcher + CDP probe
+```
+
+Report back what you measure — PSS, mechanics (click/compose/send),
+crashes, fingerprint gate (`VERIFY.md`). If RAM isn't your bottleneck
+(rate limits, approval cards, page latency), this won't fix that, and
+we say so up front. Where it wins: many parallel harvest lanes,
+low-memory VMs, agent workloads where a ~400 MB browser per lane beats
+a 1 GB one. Issues/PRs with bench data welcome; raw data format in
+`bench/`.
+
 A measured configuration (not a fork) for running a real, fingerprint-clean
 Chromium at the lowest RAM we could achieve. Built for agent workloads:
 harvest text via CDP selectors, reply in place, recycle the process instead
