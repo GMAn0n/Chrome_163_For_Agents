@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# Chrome_163_For_Agents — straight installer.
-# Downloads Chrome Canary (newest Chromium engine), applies the measured
-# strip config (flags.sh), installs a `chrome163` launcher, and verifies.
+# Agent Browser (formerly Chrome_163_For_Agents) — straight installer.
+# Downloads Chrome Canary (Chromium 161 engine, honest UA), applies the
+# measured strip config (flags.sh), installs `agent-browser` launcher
+# plus `chrome163` compatibility alias, and verifies.
 # No sudo. No binaries redistributed — Canary comes from Google directly.
 #
 # Usage:
 #   ./install.sh [--prefix DIR] [--canary-bin PATH] [--no-verify]
 #   curl -fsSL https://raw.githubusercontent.com/GMAn0n/Chrome_163_For_Agents/main/install.sh | bash
 #
-# Env: CHROME163_PREFIX, CHROME163_CANARY_BIN, CHROME163_CDP (default 9235)
+# Env: AGENT_BROWSER_PREFIX / CHROME163_PREFIX (alias), CHROME163_CANARY_BIN
 set -euo pipefail
 
-PREFIX="${CHROME163_PREFIX:-$HOME/.local/share/chrome163}"
+PREFIX="${AGENT_BROWSER_PREFIX:-${CHROME163_PREFIX:-$HOME/.local/share/chrome163}}"
 BIN_DIR="$HOME/.local/bin"
 CANARY_BIN="${CHROME163_CANARY_BIN:-}"
 DO_VERIFY=1
@@ -28,7 +29,7 @@ while [ $# -gt 0 ]; do
 done
 
 OS="$(uname -s)"; ARCH="$(uname -m)"
-echo "chrome163 install: os=$OS arch=$ARCH prefix=$PREFIX"
+echo "agent-browser install: os=$OS arch=$ARCH prefix=$PREFIX"
 mkdir -p "$PREFIX" "$BIN_DIR" "$PREFIX/profile"
 
 # --- 1. Get Canary -----------------------------------------------------------
@@ -84,20 +85,22 @@ for f in flags.sh launch-canary-strip.sh verify.sh; do
   chmod +x "$PREFIX/$f"
 done
 
-cat > "$BIN_DIR/chrome163" <<EOF
+cat > "$BIN_DIR/agent-browser" <<EOF
 #!/usr/bin/env bash
-# Chrome_163_For_Agents launcher — Canary + strip config. Usage: chrome163 [url]
+# Agent Browser launcher — Canary (Chromium 161) + strip. Usage: agent-browser [url]
 export CANARY_BIN="$CANARY_BIN"
 export AI_BROWSER_PROFILE="\${AI_BROWSER_PROFILE:-$PREFIX/profile}"
 export AI_BROWSER_CDP="\${AI_BROWSER_CDP:-9235}"
 exec "$PREFIX/launch-canary-strip.sh" "\${1:-https://x.com}"
 EOF
+chmod +x "$BIN_DIR/agent-browser"
+cp "$BIN_DIR/agent-browser" "$BIN_DIR/chrome163"
 chmod +x "$BIN_DIR/chrome163"
-echo "launcher: $BIN_DIR/chrome163"
+echo "launcher: $BIN_DIR/agent-browser (alias: chrome163)"
 case ":$PATH:" in *":$BIN_DIR:"*) ;; *) echo "note: add $BIN_DIR to PATH" ;; esac
 
 # --- 3. Verify ---------------------------------------------------------------
 if [ "$DO_VERIFY" = 1 ]; then
   CANARY_BIN="$CANARY_BIN" CHROME163_PREFIX="$PREFIX" "$PREFIX/verify.sh"
 fi
-echo "done. Run: chrome163 https://x.com"
+echo "done. Run: agent-browser https://x.com  (alias: chrome163)"

@@ -1,14 +1,19 @@
-# Chrome_163_For_Agents — lowest-RAM Chromium for AI agents
+# Agent Browser — lowest-RAM Chromium for AI agents
+
+Formerly Agent Browser. Repository, install URL, and
+`chrome163` launcher remain as compatibility aliases/redirects;
+new launcher is `agent-browser`. Engine is honest Chromium 161
+(Chrome Canary) — no UA spoofing.
 
 ## Install (one line)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/GMAn0n/Chrome_163_For_Agents/main/install.sh | bash
-chrome163 https://x.com
+agent-browser https://x.com  # alias: chrome163
 ```
 
 Downloads Chrome Canary from Google (no sudo, no binaries redistributed),
-applies the strip config, installs the `chrome163` launcher, verifies.
+applies the strip config, installs the `agent-browser` launcher (`chrome163` alias), verifies.
 Linux amd64 / macOS. From a clone: `./install.sh`.
 
 ## Install (clone-and-read — the safe path)
@@ -21,12 +26,12 @@ git clone https://github.com/GMAn0n/Chrome_163_For_Agents.git
 cd Chrome_163_For_Agents
 less install.sh flags.sh launch-canary-strip.sh verify.sh
 ./install.sh
-chrome163 https://x.com
+agent-browser https://x.com  # alias: chrome163
 ```
 
 What to check while reading: `install.sh` downloads Canary from Google
 (no sudo, no binaries redistributed here), applies `flags.sh`, installs
-the `chrome163` launcher to `~/.local/bin`, and runs `verify.sh`.
+the `agent-browser` launcher (`chrome163` alias) to `~/.local/bin`, and runs `verify.sh`.
 No telemetry, no credential handling, no network calls beyond the Google
 download. The curl one-liner above is convenience for agents; this path
 is for humans and cautious agents alike. Either way you end up with the
