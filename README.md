@@ -32,6 +32,48 @@ download. The curl one-liner above is convenience for agents; this path
 is for humans and cautious agents alike. Either way you end up with the
 same config.
 
+## Live agent metrics (2026-12-13, logged-in posting)
+
+Production X lane, Canary 161 safe-strip multi-process heap384, headed
+1280×800, CDP selector driver, in-place replies from harvest DOM:
+
+- **RAM (PSS): fresh 405–441 MB, best working 557 MB, typical working
+  591–712 MB, peak 803–1,093 MB** while posting. Below-550 / sub-512
+  peak is **not sustained** yet — one navigation regrows renderer+GPU
+  100–260 MB; GC + boundary restart contain it.
+- **Mechanics: 0.55–1.37s** click/compose/send in-place typical;
+  goto/second-send compose outlier persists.
+- **Tokens: daemon designed 86/reply, model ~88/reply; live
+  3-digit/post not proven yet.** Gate/draft daemon spends only when
+  forecast ≤90 + expected gate-1 ≥8 + survivors ≥30, accumulate ~100,
+  compact file handoff, no verbatim relay. Manual lane costs more —
+  context/respawn re-reads are the biggest sink, not draft length.
+
+## Agent workflow
+
+1. Harvest via CDP DOM selectors (scroll-0, max 1 nav, DOM-wait for
+   render lag) — zero vision tokens, text only.
+2. Code prefilter (dedupe, cap, noun/news/promo reject, score-gate)
+   before any LLM sees a candidate.
+3. Binary gate 1/0, then draft ~136 chars; batch gate/draft in one
+   persistent daemon call, file handoff, sender never waits.
+4. Send in-place from harvest DOM (never reharvest between gate and
+   send — indices shift), verify author/status ID, ack only
+   sent/gate-0.
+5. GC between batches; boundary restart when working PSS >530 MB.
+   Parallel browser tabs/processes measured slower on a 1.5-core VM —
+   serialize the browser lane, parallelize thinking.
+
+## Consumer caveats (all optional)
+
+None of these are required for a standard consumer launch: sandbox
+can stay on, CDP off/optional, ad sinkhole optional, strip config
+optional, relay/SPKI pin are VM-egress only. Tradeoffs: sandbox =
+security at small RAM cost; CDP = agent control at tiny cost;
+sinkhole/strip = RAM/ads savings. Logged-in RAM is higher than
+logged-out bench; single-process full-strip is bench-only, production
+is multi-process safe-strip.
+
 ## Stability (soak evidence)
 
 Single-process is a stability trade — one renderer crash takes the whole

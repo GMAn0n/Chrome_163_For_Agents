@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome 163 for Agents — Lowest-RAM Chromium Browser for AI Agents</title>
+<meta name="description" content="Chrome 163 for Agents: measured low-RAM Chromium (Canary 161 safe-strip) for AI agent workloads. Fresh 405–441 MB PSS, best working 557 MB logged-in posting, CDP selector harvest, in-place replies, daemon token budget 86/reply designed.">
+<meta name="keywords" content="AI agent browser, low RAM Chromium, Chrome Canary strip, CDP automation, agent browser, headless alternative, fingerprint clean browser">
+<link rel="canonical" href="https://gman0n.github.io/Chrome_163_For_Agents/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chrome 163 for Agents">
+<meta property="og:title" content="Chrome 163 for Agents — Lowest-RAM Chromium for AI Agents">
+<meta property="og:description" content="Fresh 405–441 MB PSS, best working 557 MB logged-in, in-place mechanics 0.55–1.37s, CDP selector workflow, honest caveats.">
+<meta property="og:url" content="https://gman0n.github.io/Chrome_163_For_Agents/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chrome 163 for Agents — Lowest-RAM Chromium for AI Agents">
+<meta name="twitter:description" content="Measured low-RAM Chromium for AI agents: CDP harvest, in-place replies, daemon token budget, fingerprint-clean.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Chrome 163 for Agents","applicationCategory":"BrowserApplication","operatingSystem":"Linux, macOS","url":"https://gman0n.github.io/Chrome_163_For_Agents/","downloadUrl":"https://github.com/GMAn0n/Chrome_163_For_Agents","description":"Measured low-RAM Chromium configuration for AI agent workloads: CDP selector harvest, in-place replies, safe-strip multi-process, honest RAM/token/speed metrics.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"GMAn0n","url":"https://github.com/GMAn0n"}}
+</script>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55}code{background:#eee;padding:.1em .3em;border-radius:4px}pre{background:#111;color:#eee;padding:1rem;overflow:auto;border-radius:8px}</style>
+</head>
+<body>
+<h1>Chrome 163 for Agents</h1>
+<p>Lowest-RAM Chromium we could measure for AI agent workloads — a configuration, not a fork. Engine honest in the UA: Chrome Canary 161 safe-strip, multi-process, heap384, headed, fingerprint-clean.</p>
+<h2>Live metrics (2026-12-13, logged-in posting)</h2>
+<ul>
+<li>RAM PSS: fresh 405–441 MB, best working 557 MB, typical 591–712 MB, peak 803–1,093 MB. Below-550/sub-512 peak not sustained yet.</li>
+<li>In-place click/compose/send mechanics: 0.55–1.37s typical.</li>
+<li>Tokens: daemon designed 86/reply, model ~88/reply; live 3-digit/post not proven yet.</li>
+</ul>
+<h2>Agent workflow</h2>
+<p>CDP DOM selector harvest (scroll-0, DOM-wait) → code prefilter → binary gate → compact daemon draft → in-place send from harvest DOM, author/status verified → GC + boundary restart over 530 MB PSS. Serialize the browser lane; parallelize thinking.</p>
+<h2>Install</h2>
+<pre>curl -fsSL https://raw.githubusercontent.com/GMAn0n/Chrome_163_For_Agents/main/install.sh | bash
+chrome163 https://x.com</pre>
+<p>Clone-and-read safe path and full benchmarks: <a href="https://github.com/GMAn0n/Chrome_163_For_Agents">github.com/GMAn0n/Chrome_163_For_Agents</a></p>
+<h2>Caveats</h2>
+<p>Sandbox, CDP, ad sinkhole, and strip config are all optional for a standard consumer launch. Logged-in RAM exceeds logged-out bench. Single-process full-strip is bench-only.</p>
+</body>
+</html>

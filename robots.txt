@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gman0n.github.io/Chrome_163_For_Agents/sitemap.xml
