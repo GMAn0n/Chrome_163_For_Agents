@@ -1,0 +1,631 @@
+{
+ "runs": [
+  {
+   "config": "A-baseline1280",
+   "run": 0,
+   "avail_before": 1109,
+   "heartbeat_before": "2026-12-12T23:06:27.656912-05:00 sends_runner=2258",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 472.1,
+   "procs": [
+    [
+     114.1,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     99.2,
+     ""
+    ],
+    [
+     79.5,
+     ""
+    ],
+    [
+     38.9,
+     ""
+    ],
+    [
+     38.3,
+     ""
+    ],
+    [
+     21.8,
+     ""
+    ],
+    [
+     19.8,
+     ""
+    ],
+    [
+     19.7,
+     ""
+    ],
+    [
+     19.5,
+     ""
+    ],
+    [
+     14.0,
+     ""
+    ],
+    [
+     7.6,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 20,
+     "limit": 1120
+    },
+    "domNodes": 257
+   },
+   "pss_after_probe": 512.0,
+   "avail_after": 1817,
+   "heartbeat_after": "2026-12-12T23:07:10.256075-05:00 sends_runner=2259"
+  },
+  {
+   "config": "D-strip-multi1280",
+   "run": 0,
+   "avail_before": 1751,
+   "heartbeat_before": "2026-12-12T23:07:10.256075-05:00 sends_runner=2259",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 480.3,
+   "procs": [
+    [
+     118.4,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     107.3,
+     ""
+    ],
+    [
+     64.8,
+     ""
+    ],
+    [
+     40.2,
+     ""
+    ],
+    [
+     36.8,
+     ""
+    ],
+    [
+     20.0,
+     ""
+    ],
+    [
+     19.5,
+     ""
+    ],
+    [
+     18.6,
+     ""
+    ],
+    [
+     18.3,
+     ""
+    ],
+    [
+     15.8,
+     ""
+    ],
+    [
+     13.6,
+     ""
+    ],
+    [
+     7.1,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 24,
+     "limit": 131
+    },
+    "domNodes": 412
+   },
+   "pss_after_probe": 564.0,
+   "avail_after": 1977,
+   "heartbeat_after": "2026-12-12T23:07:39.158259-05:00 sends_runner=2260"
+  },
+  {
+   "config": "B-strip-single1280",
+   "run": 0,
+   "avail_before": 2046,
+   "heartbeat_before": "2026-12-12T23:07:39.158259-05:00 sends_runner=2260",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 474.8,
+   "procs": [
+    [
+     166.8,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     120.9,
+     ""
+    ],
+    [
+     60.6,
+     ""
+    ],
+    [
+     42.9,
+     ""
+    ],
+    [
+     42.5,
+     ""
+    ],
+    [
+     41.1,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 20,
+     "limit": 131
+    },
+    "domNodes": 347
+   },
+   "pss_after_probe": 513.2,
+   "avail_after": 1942,
+   "heartbeat_after": "2026-12-12T23:08:17.280350-05:00 sends_runner=2260"
+  },
+  {
+   "config": "B-strip-single1280",
+   "run": 1,
+   "avail_before": 1941,
+   "heartbeat_before": "2026-12-12T23:08:17.280350-05:00 sends_runner=2260",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 479.9,
+   "procs": [
+    [
+     166.3,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     128.5,
+     ""
+    ],
+    [
+     61.0,
+     ""
+    ],
+    [
+     42.5,
+     ""
+    ],
+    [
+     41.2,
+     ""
+    ],
+    [
+     40.4,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 27,
+     "limit": 131
+    },
+    "domNodes": 347
+   },
+   "pss_after_probe": 493.9,
+   "avail_after": 2087,
+   "heartbeat_after": "2026-12-12T23:08:55.556836-05:00 sends_runner=2262"
+  },
+  {
+   "config": "B-strip-single1280",
+   "run": 2,
+   "avail_before": 1918,
+   "heartbeat_before": "2026-12-12T23:08:55.556836-05:00 sends_runner=2262",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 457.5,
+   "procs": [
+    [
+     168.2,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     101.6,
+     ""
+    ],
+    [
+     60.1,
+     ""
+    ],
+    [
+     43.6,
+     ""
+    ],
+    [
+     42.2,
+     ""
+    ],
+    [
+     41.8,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 17,
+     "limit": 131
+    },
+    "domNodes": 361
+   },
+   "pss_after_probe": 487.8,
+   "avail_after": 1920,
+   "heartbeat_after": "2026-12-12T23:09:22.701171-05:00 sends_runner=2263"
+  },
+  {
+   "config": "C-strip-single800",
+   "run": 0,
+   "avail_before": 1955,
+   "heartbeat_before": "2026-12-12T23:09:22.701171-05:00 sends_runner=2263",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 459.3,
+   "procs": [
+    [
+     158.6,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     112.7,
+     ""
+    ],
+    [
+     61.0,
+     ""
+    ],
+    [
+     43.6,
+     ""
+    ],
+    [
+     41.8,
+     ""
+    ],
+    [
+     41.5,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     800,
+     600
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 24,
+     "limit": 131
+    },
+    "domNodes": 255
+   },
+   "pss_after_probe": 472.9,
+   "avail_after": 1766,
+   "heartbeat_after": "2026-12-12T23:10:02.597719-05:00 sends_runner=2263"
+  },
+  {
+   "config": "C-strip-single800",
+   "run": 1,
+   "avail_before": 1747,
+   "heartbeat_before": "2026-12-12T23:10:02.597719-05:00 sends_runner=2263",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 478.3,
+   "procs": [
+    [
+     156.9,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     134.7,
+     ""
+    ],
+    [
+     60.6,
+     ""
+    ],
+    [
+     43.0,
+     ""
+    ],
+    [
+     41.7,
+     ""
+    ],
+    [
+     41.3,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     800,
+     600
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 29,
+     "limit": 131
+    },
+    "domNodes": 347
+   },
+   "pss_after_probe": 520.4,
+   "avail_after": 1491,
+   "heartbeat_after": "2026-12-12T23:10:17.793227-05:00 sends_runner=2263"
+  },
+  {
+   "config": "C-strip-single800",
+   "run": 2,
+   "avail_before": 1570,
+   "heartbeat_before": "2026-12-12T23:10:17.793227-05:00 sends_runner=2263",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 476.1,
+   "procs": [
+    [
+     157.6,
+     "--remote-debugging-port=9242"
+    ],
+    [
+     131.1,
+     ""
+    ],
+    [
+     61.1,
+     ""
+    ],
+    [
+     43.1,
+     ""
+    ],
+    [
+     41.8,
+     ""
+    ],
+    [
+     41.5,
+     ""
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     800,
+     600
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 27,
+     "limit": 131
+    },
+    "domNodes": 347
+   },
+   "pss_after_probe": 510.3,
+   "shot": "/home/hatch/workspace/goals/x-twitter-skill-for-muse/hidden_files/shots/chrome159-strip-C-strip-single800-20261212.png",
+   "avail_after": 1628,
+   "heartbeat_after": "2026-12-12T23:11:12.878286-05:00 sends_runner=2264"
+  }
+ ],
+ "summary": {
+  "A-baseline1280": {
+   "runs": [
+    472.1
+   ],
+   "median": 472.1
+  },
+  "D-strip-multi1280": {
+   "runs": [
+    480.3
+   ],
+   "median": 480.3
+  },
+  "B-strip-single1280": {
+   "runs": [
+    474.8,
+    479.9,
+    457.5
+   ],
+   "median": 474.8
+  },
+  "C-strip-single800": {
+   "runs": [
+    459.3,
+    478.3,
+    476.1
+   ],
+   "median": 476.1
+  }
+ }
+}

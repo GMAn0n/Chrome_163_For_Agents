@@ -1,0 +1,366 @@
+{
+ "brave": {
+  "RES-1280x800": {
+   "runs": [
+    349.5,
+    401.9,
+    378.8
+   ],
+   "median": 378.8,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "OPuf2bV",
+     "PDF Viewer",
+     "NKkaNtWq",
+     "WebKit built-in PDF",
+     "Browser PDF and PS Renderer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 23,
+     "limit": 133
+    },
+    "domNodes": 400
+   }
+  },
+  "RES-800x600": {
+   "runs": [
+    412.6,
+    372.9,
+    368.8
+   ],
+   "median": 372.9,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "Microsoft Edge PDF Viewer",
+     "Chromium PDF Viewer",
+     "WebKit built-in PDF",
+     "PDF Viewer",
+     "Browser com.adobe.pdf Renderer",
+     "6GLs1Do",
+     "ZUpzZzCJ"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 23,
+     "limit": 133
+    },
+    "domNodes": 527
+   }
+  },
+  "RES-640x480": {
+   "runs": [
+    346.8,
+    366.5,
+    368.8
+   ],
+   "median": 366.5,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "w3jwYMG",
+     "Microsoft Edge PDF Viewer",
+     "PDF plug in",
+     "PDF Viewer",
+     "q8Hi4FKN",
+     "Chromium PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 23,
+     "limit": 133
+    },
+    "domNodes": 411
+   }
+  },
+  "RES-320x240": {
+   "runs": [
+    405.2,
+    341.0,
+    354.2
+   ],
+   "median": 354.2,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "0a05FKFp",
+     "Microsoft Edge PDF Viewer",
+     "Web Portable Document Format ",
+     "PDF Viewer",
+     "WebKit built-in PDF",
+     "Chromium PDF Viewer",
+     "NSJr0a0"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 25,
+     "limit": 133
+    },
+    "domNodes": 380
+   }
+  }
+ },
+ "falkon": {
+  "RES-1280x800": {
+   "runs": [
+    485.1,
+    502.0,
+    504.2
+   ],
+   "median": 502.0,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Mesa, llvmpipe (LLVM 22.1.8 256 bits), OpenGL 4.6)",
+    "screen": [
+     1280,
+     800
+    ],
+    "inner": [
+     984,
+     542
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "perf": [
+     {
+      "dur": 7551,
+      "transfer": 14779,
+      "encoded": 14479,
+      "decoded": 49024
+     }
+    ],
+    "heap": {
+     "used": 40,
+     "total": 40,
+     "limit": 228
+    },
+    "domNodes": 409
+   }
+  },
+  "RES-800x600": {
+   "runs": [
+    498.8,
+    499.3,
+    480.9
+   ],
+   "median": 498.8,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Mesa, llvmpipe (LLVM 22.1.8 256 bits), OpenGL 4.6)",
+    "screen": [
+     800,
+     600
+    ],
+    "inner": [
+     615,
+     388
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "perf": [
+     {
+      "dur": 6899,
+      "transfer": 14785,
+      "encoded": 14485,
+      "decoded": 49022
+     }
+    ],
+    "heap": {
+     "used": 40,
+     "total": 43,
+     "limit": 228
+    },
+    "domNodes": 525
+   }
+  },
+  "RES-640x480": {
+   "runs": [
+    482.0,
+    481.8,
+    476.1
+   ],
+   "median": 481.8,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Mesa, llvmpipe (LLVM 22.1.8 256 bits), OpenGL 4.6)",
+    "screen": [
+     640,
+     480
+    ],
+    "inner": [
+     492,
+     296
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "perf": [
+     {
+      "dur": 10539,
+      "transfer": 14780,
+      "encoded": 14480,
+      "decoded": 49021
+     }
+    ],
+    "heap": {
+     "used": 32,
+     "total": 33,
+     "limit": 228
+    },
+    "domNodes": 262
+   }
+  },
+  "RES-320x240": {
+   "runs": [
+    478.4,
+    472.8,
+    463.0
+   ],
+   "median": 472.8,
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/6.11.2 Chrome/140.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 5,
+    "pluginNames": [
+     "PDF Viewer",
+     "Chrome PDF Viewer",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Mesa, llvmpipe (LLVM 22.1.8 256 bits), OpenGL 4.6)",
+    "screen": [
+     320,
+     240
+    ],
+    "inner": [
+     300,
+     111
+    ],
+    "langs": [
+     "en-US",
+     "en"
+    ],
+    "tz": "America/New_York",
+    "perf": [
+     {
+      "dur": 14417,
+      "transfer": 14779,
+      "encoded": 14479,
+      "decoded": 49023
+     }
+    ],
+    "heap": {
+     "used": 30,
+     "total": 32,
+     "limit": 228
+    },
+    "domNodes": 254
+   }
+  }
+ }
+}

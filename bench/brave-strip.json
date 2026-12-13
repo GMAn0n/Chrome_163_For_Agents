@@ -1,0 +1,411 @@
+{
+ "runs": [
+  {
+   "config": "F-240x180",
+   "run": 0,
+   "avail_before": 1652,
+   "heartbeat_before": "2026-12-12T23:19:55.289416-05:00 sends_runner=2280",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 0.0,
+   "procs": [],
+   "probe_err": "[Errno 111] Connection refused",
+   "pss_after_probe": 0.0,
+   "avail_after": 1530,
+   "heartbeat_after": "2026-12-12T23:19:55.289416-05:00 sends_runner=2280"
+  },
+  {
+   "config": "F-240x180",
+   "run": 1,
+   "avail_before": 1663,
+   "heartbeat_before": "2026-12-12T23:21:51.577691-05:00 sends_runner=2282",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 354.9,
+   "procs": [
+    [
+     354.9,
+     "--remote-debugging-port=9245"
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "Online doc Viewer",
+     "WXyhQQvA",
+     "WebKit built-in PDF",
+     "PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "eXyhYzC",
+     "Chromium PDF Viewer"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 20,
+     "limit": 133
+    },
+    "domNodes": 264,
+    "articles": 0,
+    "inner": [
+     500,
+     43
+    ],
+    "title": "X. It\u2019s what\u2019s happening / X"
+   },
+   "pss_after_probe": 369.0,
+   "avail_after": 1248,
+   "heartbeat_after": "2026-12-12T23:21:51.577691-05:00 sends_runner=2282"
+  },
+  {
+   "config": "F-240x180",
+   "run": 2,
+   "avail_before": 1212,
+   "heartbeat_before": "2026-12-12T23:21:51.577691-05:00 sends_runner=2282",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 346.5,
+   "procs": [
+    [
+     346.5,
+     "--remote-debugging-port=9245"
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "PDF Viewer",
+     "qZz4k5k5",
+     "Chromium PDF Viewer",
+     "JavaScript Portable Document Format extension",
+     "WebKit built-in PDF",
+     "Microsoft Edge PDF Viewer",
+     "EKNOHLs"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 23,
+     "limit": 133
+    },
+    "domNodes": 261,
+    "articles": 0,
+    "inner": [
+     500,
+     43
+    ],
+    "title": "X. It\u2019s what\u2019s happening / X"
+   },
+   "pss_after_probe": 349.1,
+   "shot": "/home/hatch/workspace/goals/x-twitter-skill-for-muse/hidden_files/shots/brave-strip-F-240x180-20261212.png",
+   "avail_after": 1234,
+   "heartbeat_after": "2026-12-12T23:22:45.978889-05:00 sends_runner=2283"
+  },
+  {
+   "config": "G-160x120",
+   "run": 0,
+   "avail_before": 1175,
+   "heartbeat_before": "2026-12-12T23:22:45.978889-05:00 sends_runner=2283",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 338.2,
+   "procs": [
+    [
+     338.2,
+     "--remote-debugging-port=9245"
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "7GLs9mT",
+     "Chromium PDF Viewer",
+     "Microsoft Edge PDF Viewer",
+     "bNlxBAAA",
+     "PDF Viewer",
+     "OpenSource doc ",
+     "WebKit built-in PDF"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 20,
+     "limit": 133
+    },
+    "domNodes": 264,
+    "articles": 0,
+    "inner": [
+     500,
+     39
+    ],
+    "title": "X. It\u2019s what\u2019s happening / X"
+   },
+   "pss_after_probe": 365.5,
+   "avail_after": 1097,
+   "heartbeat_after": "2026-12-12T23:22:45.978889-05:00 sends_runner=2283"
+  },
+  {
+   "config": "G-160x120",
+   "run": 1,
+   "avail_before": 1051,
+   "heartbeat_before": "2026-12-12T23:22:45.978889-05:00 sends_runner=2283",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 347.8,
+   "procs": [
+    [
+     347.8,
+     "--remote-debugging-port=9245"
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "WebKit built-in PDF",
+     "Chromium PDF Viewer",
+     "xBIr0iZU",
+     "PDF Viewer",
+     "OuXTwBI",
+     "Chrome document plug in",
+     "Microsoft Edge PDF Viewer"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 26,
+     "limit": 133
+    },
+    "domNodes": 264,
+    "articles": 0,
+    "inner": [
+     500,
+     39
+    ],
+    "title": "X. It\u2019s what\u2019s happening / X"
+   },
+   "pss_after_probe": 389.7,
+   "avail_after": 1267,
+   "heartbeat_after": "2026-12-12T23:23:54.282209-05:00 sends_runner=2283"
+  },
+  {
+   "config": "G-160x120",
+   "run": 2,
+   "avail_before": 1176,
+   "heartbeat_before": "2026-12-12T23:23:54.282209-05:00 sends_runner=2283",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 0.0,
+   "procs": [],
+   "probe_err": "[Errno 111] Connection refused",
+   "pss_after_probe": 0.0,
+   "shot": "/home/hatch/workspace/goals/x-twitter-skill-for-muse/hidden_files/shots/brave-strip-G-160x120-20261212.png",
+   "avail_after": 1010,
+   "heartbeat_after": "2026-12-12T23:23:54.282209-05:00 sends_runner=2283"
+  },
+  {
+   "config": "H-80x60",
+   "run": 0,
+   "avail_before": 1167,
+   "heartbeat_before": "2026-12-12T23:23:54.282209-05:00 sends_runner=2283",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 275.6,
+   "procs": [
+    [
+     275.6,
+     "--remote-debugging-port=9245"
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "WebKit built-in PDF",
+     "Microsoft Edge PDF Viewer",
+     "PDF Viewer",
+     "u26GLkS",
+     "Online doc Renderer",
+     "Chromium PDF Viewer",
+     "aVSRQvAn"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 26,
+     "limit": 133
+    },
+    "domNodes": 264,
+    "articles": 0,
+    "inner": [
+     0,
+     0
+    ],
+    "title": "X. It\u2019s what\u2019s happening / X"
+   },
+   "pss_after_probe": 304.3,
+   "avail_after": 1130,
+   "heartbeat_after": "2026-12-12T23:24:39.959696-05:00 sends_runner=2283"
+  },
+  {
+   "config": "H-80x60",
+   "run": 1,
+   "avail_before": 1116,
+   "heartbeat_before": "2026-12-12T23:24:39.959696-05:00 sends_runner=2283",
+   "targets": [],
+   "pss_settle15": 0.0,
+   "procs": [],
+   "pss_after_probe": 0.0,
+   "avail_after": 1036,
+   "heartbeat_after": "2026-12-12T23:26:40.613297-05:00 sends_runner=2286"
+  },
+  {
+   "config": "H-80x60",
+   "run": 2,
+   "avail_before": 1214,
+   "heartbeat_before": "2026-12-12T23:26:40.613297-05:00 sends_runner=2286",
+   "targets": [
+    "https://x.com/home"
+   ],
+   "pss_settle15": 281.3,
+   "procs": [
+    [
+     281.3,
+     "--remote-debugging-port=9245"
+    ]
+   ],
+   "probe": {
+    "url": "https://x.com/",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+    "webdriver": "false",
+    "plugins": 7,
+    "pluginNames": [
+     "dt1DgQIM",
+     "ECgQQnb",
+     "WebKit built-in PDF",
+     "Microsoft Edge PDF Viewer",
+     "Chromium PDF Viewer",
+     "Chrome PDF ",
+     "PDF Viewer"
+    ],
+    "pdf": true,
+    "secure": true,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "screen": [
+     1280,
+     800
+    ],
+    "langs": [
+     "en-US"
+    ],
+    "tz": "America/New_York",
+    "heap": {
+     "used": 26,
+     "limit": 133
+    },
+    "domNodes": 264,
+    "articles": 0,
+    "inner": [
+     0,
+     0
+    ],
+    "title": "X. It\u2019s what\u2019s happening / X"
+   },
+   "pss_after_probe": 295.8,
+   "shot": "/home/hatch/workspace/goals/x-twitter-skill-for-muse/hidden_files/shots/brave-strip-H-80x60-20261212.png",
+   "avail_after": 972,
+   "heartbeat_after": "2026-12-12T23:27:01.009727-05:00 sends_runner=2287"
+  }
+ ],
+ "summary": {
+  "F-240x180": {
+   "runs": [
+    0.0,
+    354.9,
+    346.5
+   ],
+   "median": 346.5
+  },
+  "G-160x120": {
+   "runs": [
+    338.2,
+    347.8,
+    0.0
+   ],
+   "median": 338.2
+  },
+  "H-80x60": {
+   "runs": [
+    275.6,
+    0.0,
+    281.3
+   ],
+   "median": 275.6
+  }
+ }
+}

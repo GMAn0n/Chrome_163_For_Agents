@@ -1,0 +1,29 @@
+# Shared strip flags — sourced by launchers. Measured recipe, see OPTIMIZATIONS.md.
+# Fingerprint essentials deliberately KEPT: headed, native UA, WebGL SwiftShader,
+# images on, plugins. Do not add --ignore-certificate-errors or UA spoofs.
+AI_BROWSER_FLAGS=(
+  --single-process --no-zygote
+  --renderer-process-limit=1 --process-per-site
+  --num-raster-threads=1
+  --disable-threaded-compositing --disable-threaded-animation
+  --js-flags="--max-old-space-size=128 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping"
+  --disk-cache-size=1048576 --media-cache-size=1048576
+  --enable-features=HighEfficiencyModeAvailable
+  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion,Prerender2,BackForwardCache
+  --disable-component-update --disable-domain-reliability
+  --disable-client-side-phishing-detection --disable-speech-api
+  --disable-print-preview --disable-default-apps
+  --disable-breakpad --disable-crash-reporter
+  --disable-gpu-shader-disk-cache --disable-application-cache
+  --disable-background-networking --disable-sync --disable-translate
+  --disable-extensions --disable-dev-shm-usage
+  --disable-blink-features=AutomationControlled
+  --use-gl=angle --use-angle=swiftshader
+  --lang=en-US --no-first-run --no-default-browser-check
+  --hide-crash-restore-bubble --mute-audio
+)
+# Notes:
+# --no-sandbox is added by launchers only when AI_BROWSER_NO_SANDBOX=1
+# (VM/container need; it shows a banner — a UI tell, not JS-detectable).
+# Ad sinkhole: prefer relay/proxy-level (AI_BROWSER_PROXY). Host-resolver
+# variant banners; enable only with AI_BROWSER_SINKHOLE=1.
