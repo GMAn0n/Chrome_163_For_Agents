@@ -1,4 +1,15 @@
-# ai-browser 162 — lowest-RAM Chromium for AI agents
+# Chrome_163_For_Agents — lowest-RAM Chromium for AI agents
+
+## Install (one line)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/GMAn0n/Chrome_163_For_Agents/main/install.sh | bash
+chrome163 https://x.com
+```
+
+Downloads Chrome Canary from Google (no sudo, no binaries redistributed),
+applies the strip config, installs the `chrome163` launcher, verifies.
+Linux amd64 / macOS. From a clone: `./install.sh`.
 
 A measured configuration (not a fork) for running a real, fingerprint-clean
 Chromium at the lowest RAM we could achieve. Built for agent workloads:
