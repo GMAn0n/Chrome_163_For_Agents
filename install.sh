@@ -62,9 +62,18 @@ else
       URL="https://dl.google.com/chrome/mac/universal/canary/GoogleChromeCanary.dmg"
       echo "downloading Canary: $URL"
       curl -fL --progress-bar -o "$TMP/canary.dmg" "$URL"
-      MOUNT="$(hdiutil attach -nobrowse -readonly "$TMP/canary.dmg" | awk '/\/Volumes\//{print $NF; exit}')"
+      # hdiutil output is tab-separated; the mount path ("/Volumes/Google Chrome
+      # Canary 1") contains spaces, so split on tabs, not whitespace.
+      MOUNT="$(hdiutil attach -nobrowse -readonly "$TMP/canary.dmg" | awk -F'\t' '/\/Volumes\//{print $NF; exit}')"
+      if [ ! -e "$MOUNT/Google Chrome Canary.app" ]; then
+        echo "Canary app not found in mounted DMG: $MOUNT" >&2
+        hdiutil detach "$MOUNT" >/dev/null || true
+        exit 1
+      fi
+      rm -rf "$PREFIX/Google Chrome Canary.app"
       cp -R "$MOUNT/Google Chrome Canary.app" "$PREFIX/"
       hdiutil detach "$MOUNT" >/dev/null
+      xattr -dr com.apple.quarantine "$PREFIX/Google Chrome Canary.app" || true
       CANARY_BIN="$PREFIX/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary"
       ;;
     *) echo "unsupported OS: $OS (Linux/macOS only)" >&2; exit 1 ;;
@@ -97,7 +106,15 @@ chmod +x "$BIN_DIR/agent-browser"
 cp "$BIN_DIR/agent-browser" "$BIN_DIR/chrome163"
 chmod +x "$BIN_DIR/chrome163"
 echo "launcher: $BIN_DIR/agent-browser (alias: chrome163)"
-case ":$PATH:" in *":$BIN_DIR:"*) ;; *) echo "note: add $BIN_DIR to PATH" ;; esac
+case ":$PATH:" in
+  *":$BIN_DIR:"*) ;;
+  *)
+    for profile in "$HOME/.zprofile" "$HOME/.bash_profile"; do
+      grep -qs '\.local/bin' "$profile" || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$profile"
+    done
+    echo 'note: added ~/.local/bin to PATH in ~/.zprofile and ~/.bash_profile; open a new terminal or run: export PATH="$HOME/.local/bin:$PATH"'
+    ;;
+esac
 
 # --- 3. Verify ---------------------------------------------------------------
 if [ "$DO_VERIFY" = 1 ]; then
