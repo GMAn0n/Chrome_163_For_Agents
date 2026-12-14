@@ -30,10 +30,10 @@ if [ "$(uname -s)" = "Darwin" ]; then
   _filtered=()
   for _flag in "${AI_BROWSER_FLAGS[@]}"; do
     case "$_flag" in
-      --single-process|--no-zygote|--use-gl=angle|--use-angle=swiftshader|--disable-dev-shm-usage|--disable-threaded-compositing|--disable-threaded-animation|--disable-gpu-shader-disk-cache|--disable-blink-features=AutomationControlled)
+      --single-process|--no-zygote|--use-gl=angle|--use-angle=swiftshader|--disable-dev-shm-usage|--disable-threaded-compositing|--disable-threaded-animation|--disable-gpu-shader-disk-cache|--disable-blink-features=AutomationControlled|--renderer-process-limit=*|--process-per-site)
         ;;
       --js-flags=*)
-        _filtered+=(--js-flags="--max-old-space-size=384 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping")
+        _filtered+=(--js-flags="--max-old-space-size=1024 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping")
         ;;
       *)
         _filtered+=("$_flag")
