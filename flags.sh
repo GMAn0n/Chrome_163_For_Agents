@@ -9,7 +9,7 @@ AI_BROWSER_FLAGS=(
   --js-flags="--max-old-space-size=128 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping"
   --disk-cache-size=1048576 --media-cache-size=1048576
   --enable-features=HighEfficiencyModeAvailable
-  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion,Prerender2,BackForwardCache
+  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion
   --disable-component-update --disable-domain-reliability
   --disable-client-side-phishing-detection --disable-speech-api
   --disable-print-preview --disable-default-apps
@@ -22,6 +22,27 @@ AI_BROWSER_FLAGS=(
   --lang=en-US --no-first-run --no-default-browser-check
   --hide-crash-restore-bubble --mute-audio
 )
+# macOS (Darwin): single-process Canary was killed on macOS launch
+# (allocator/crashpad failure, 2026-12-14). Strip the flags below so
+# macOS runs multi-process with native GL and a 384 MB JS heap;
+# Linux flags above are unchanged.
+if [ "$(uname -s)" = "Darwin" ]; then
+  _filtered=()
+  for _flag in "${AI_BROWSER_FLAGS[@]}"; do
+    case "$_flag" in
+      --single-process|--no-zygote|--use-gl=angle|--use-angle=swiftshader|--disable-dev-shm-usage)
+        ;;
+      --js-flags=*)
+        _filtered+=(--js-flags="--max-old-space-size=384 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping")
+        ;;
+      *)
+        _filtered+=("$_flag")
+        ;;
+    esac
+  done
+  AI_BROWSER_FLAGS=("${_filtered[@]}")
+  unset _filtered _flag
+fi
 # Notes:
 # --no-sandbox is added by launchers only when AI_BROWSER_NO_SANDBOX=1
 # (VM/container need; it shows a banner — a UI tell, not JS-detectable).
