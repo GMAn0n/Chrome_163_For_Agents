@@ -20,7 +20,7 @@ AI_BROWSER_FLAGS=(
   --disable-blink-features=AutomationControlled
   --use-gl=angle --use-angle=swiftshader
   --lang=en-US --no-first-run --no-default-browser-check
-  --hide-crash-restore-bubble --mute-audio
+  --hide-crash-restore-bubble --mute-audio --autoplay-policy=user-gesture-required
 )
 # macOS (Darwin): single-process Canary was killed on macOS launch
 # (allocator/crashpad failure, 2026-12-14). Strip the flags below so
