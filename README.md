@@ -1,6 +1,6 @@
 # Agent Browser — lowest-RAM Chromium for AI agents
 
-Formerly Agent Browser. Repository, install URL, and
+Formerly Chrome 163 for Agents. Repository, install URL, and
 `chrome163` launcher remain as compatibility aliases/redirects;
 new launcher is `agent-browser`. Engine is honest Chromium 161
 (Chrome Canary) — no UA spoofing.
