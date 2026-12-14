@@ -9,7 +9,7 @@ AI_BROWSER_FLAGS=(
   --js-flags="--max-old-space-size=128 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping"
   --disk-cache-size=1048576 --media-cache-size=1048576
   --enable-features=HighEfficiencyModeAvailable
-  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion
+  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion,Prerender2,BackForwardCache
   --disable-component-update --disable-domain-reliability
   --disable-client-side-phishing-detection --disable-speech-api
   --disable-print-preview --disable-default-apps
