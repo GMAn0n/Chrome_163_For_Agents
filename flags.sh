@@ -9,7 +9,7 @@ AI_BROWSER_FLAGS=(
   --js-flags="--max-old-space-size=128 --max-semi-space-size=1 --initial-old-space-size=8 --optimize-for-size --no-concurrent-marking --no-concurrent-sweeping"
   --disk-cache-size=1048576 --media-cache-size=1048576
   --enable-features=HighEfficiencyModeAvailable
-  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion,Prerender2,BackForwardCache,SpareRendererForSitePerProcess
+  --disable-features=Translate,MediaRouter,OptimizationHints,AIPromptAPI,AISummarizationAPI,LiveCaption,OnDeviceSpeechRecognition,WebOTP,MediaSessionService,AutofillServerCommunication,CalculateNativeWinOcclusion,Prerender2,BackForwardCache,SpareRendererForSitePerProcess,MediaEngagementBypassAutoplayPolicies,PreloadMediaEngagementData
   --disable-component-update --disable-domain-reliability
   --disable-client-side-phishing-detection --disable-speech-api
   --disable-print-preview --disable-default-apps
@@ -20,7 +20,7 @@ AI_BROWSER_FLAGS=(
   --disable-blink-features=AutomationControlled
   --use-gl=angle --use-angle=swiftshader
   --lang=en-US --no-first-run --no-default-browser-check
-  --hide-crash-restore-bubble --mute-audio --autoplay-policy=user-gesture-required --host-resolver-rules="MAP *.doubleclick.net 127.0.0.1, MAP *.googlesyndication.com 127.0.0.1, MAP *.googleadservices.com 127.0.0.1, MAP *.ads-twitter.com 127.0.0.1, MAP *.analytics.twitter.com 127.0.0.1, MAP ads.x.com 127.0.0.1, MAP *.amazon-adsystem.com 127.0.0.1, MAP *.criteo.com 127.0.0.1, MAP *.taboola.com 127.0.0.1, MAP *.outbrain.com 127.0.0.1"
+  --hide-crash-restore-bubble --mute-audio --autoplay-policy=user-gesture-required --host-resolver-rules="MAP *.doubleclick.net 127.0.0.1, MAP *.googlesyndication.com 127.0.0.1, MAP *.googleadservices.com 127.0.0.1, MAP *.ads-twitter.com 127.0.0.1, MAP *.analytics.twitter.com 127.0.0.1, MAP ads.x.com 127.0.0.1, MAP *.amazon-adsystem.com 127.0.0.1, MAP *.criteo.com 127.0.0.1, MAP *.taboola.com 127.0.0.1, MAP *.outbrain.com 127.0.0.1, MAP video.twimg.com 127.0.0.1"
 )
 # macOS (Darwin): single-process Canary was killed on macOS launch
 # (allocator/crashpad failure, 2026-12-14). Strip the flags below so
@@ -40,7 +40,7 @@ if [ "$(uname -s)" = "Darwin" ]; then
         ;;
     esac
   done
-  AI_BROWSER_FLAGS=("${_filtered[@]}")
+  AI_BROWSER_FLAGS=("${_filtered[@]}" --window-size=800,600)
   unset _filtered _flag
 fi
 # Notes:
