@@ -20,7 +20,7 @@ AI_BROWSER_FLAGS=(
   --disable-blink-features=AutomationControlled
   --use-gl=angle --use-angle=swiftshader
   --lang=en-US --no-first-run --no-default-browser-check
-  --hide-crash-restore-bubble --mute-audio --autoplay-policy=user-gesture-required
+  --hide-crash-restore-bubble --mute-audio --autoplay-policy=user-gesture-required --host-resolver-rules="MAP *.doubleclick.net 127.0.0.1, MAP *.googlesyndication.com 127.0.0.1, MAP *.googleadservices.com 127.0.0.1, MAP *.ads-twitter.com 127.0.0.1, MAP *.analytics.twitter.com 127.0.0.1, MAP ads.x.com 127.0.0.1, MAP *.amazon-adsystem.com 127.0.0.1, MAP *.criteo.com 127.0.0.1, MAP *.taboola.com 127.0.0.1, MAP *.outbrain.com 127.0.0.1"
 )
 # macOS (Darwin): single-process Canary was killed on macOS launch
 # (allocator/crashpad failure, 2026-12-14). Strip the flags below so
