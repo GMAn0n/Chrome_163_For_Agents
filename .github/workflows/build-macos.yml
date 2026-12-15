@@ -1,0 +1,76 @@
+name: Build custom Chromium macOS arm64 (phase2 strip, sccache)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 355
+    env:
+      SCCACHE_GHA_ENABLED: "true"
+    steps:
+      - name: Machine info
+        run: |
+          df -h /; sysctl -n machdep.cpu.brand_string hw.memsize; uname -m; xcodebuild -version
+      - name: sccache
+        uses: mozilla-actions/sccache-action@v0.0.7
+      - name: depot_tools
+        run: |
+          git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git $HOME/depot_tools
+          echo "$HOME/depot_tools" >> $GITHUB_PATH
+      - name: Fetch Chromium (no history)
+        run: |
+          mkdir -p $HOME/chromium && cd $HOME/chromium
+          fetch --no-history chromium
+      - name: GN args phase2
+        run: |
+          cd $HOME/chromium/src
+          mkdir -p out/Agent
+          cat > out/Agent/args.gn <<'ARGS'
+          target_os = "mac"
+          target_cpu = "arm64"
+          is_debug = false
+          is_official_build = true
+          is_component_build = false
+          symbol_level = 0
+          blink_symbol_level = 0
+          dcheck_always_on = false
+          enable_iterator_debugging = false
+          treat_warnings_as_errors = false
+          proprietary_codecs = true
+          ffmpeg_branding = "Chrome"
+          enable_remoting = false
+          enable_hangout_services_extension = false
+          enable_widevine = false
+          use_official_google_api_keys = false
+          google_api_key = ""
+          google_default_client_id = ""
+          google_default_client_secret = ""
+          chrome_pgo_phase = 0
+          disable_fieldtrial_testing_config = true
+          enable_mdns = false
+          enable_reporting = false
+          enable_service_discovery = false
+          exclude_unwind_tables = true
+          use_kerberos = false
+          enable_reading_list = false
+          cc_wrapper = "sccache"
+          ARGS
+          gn gen out/Agent
+      - name: Build
+        run: |
+          cd $HOME/chromium/src
+          autoninja -C out/Agent chrome
+          sccache --show-stats || true
+      - name: Package
+        run: |
+          cd $HOME/chromium/src/out/Agent
+          ./Chromium.app/Contents/MacOS/Chromium --version || true
+          du -sh Chromium.app
+          tar -cJf $HOME/chromium-macos-arm64-phase2.tar.xz Chromium.app
+          ls -lh $HOME/chromium-macos-arm64-phase2.tar.xz
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-macos-arm64-phase2
+          path: ~/chromium-macos-arm64-phase2.tar.xz
+          retention-days: 14
