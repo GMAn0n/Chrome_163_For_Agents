@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     env:
-      SCCACHE_GHA_ENABLED: "true"
+      SCCACHE_DIR: /tmp/sccache-cache
     steps:
       - name: Free disk + swap
         run: |
@@ -17,6 +17,12 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq git python3 curl lsb-release file xz-utils zip > /dev/null
+      - name: sccache cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/sccache-cache
+          key: sccache-${{ runner.os }}-chromium-v1
+          restore-keys: sccache-${{ runner.os }}-
       - name: sccache
         uses: mozilla-actions/sccache-action@v0.0.7
       - name: depot_tools
