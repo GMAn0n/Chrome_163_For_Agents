@@ -1,0 +1,78 @@
+name: Build custom Chromium Linux x64 (phase2 strip)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Free disk + swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo fallocate -l 16G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile || true
+          df -h /; free -m; nproc; uname -m
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git python3 curl lsb-release file xz-utils zip > /dev/null
+      - name: depot_tools
+        run: |
+          git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git $HOME/depot_tools
+          echo "$HOME/depot_tools" >> $GITHUB_PATH
+      - name: Fetch Chromium (no history)
+        run: |
+          mkdir -p $HOME/chromium && cd $HOME/chromium
+          fetch --no-history chromium
+      - name: GN args phase2
+        run: |
+          cd $HOME/chromium/src
+          mkdir -p out/Agent
+          cat > out/Agent/args.gn <<'EOF'
+          target_os = "linux"
+          target_cpu = "x64"
+          is_debug = false
+          is_official_build = true
+          is_component_build = false
+          symbol_level = 0
+          blink_symbol_level = 0
+          dcheck_always_on = false
+          enable_iterator_debugging = false
+          treat_warnings_as_errors = false
+          proprietary_codecs = true
+          ffmpeg_branding = "Chrome"
+          enable_remoting = false
+          enable_hangout_services_extension = false
+          enable_widevine = false
+          use_official_google_api_keys = false
+          google_api_key = ""
+          google_default_client_id = ""
+          google_default_client_secret = ""
+          chrome_pgo_phase = 0
+          disable_fieldtrial_testing_config = true
+          enable_mdns = false
+          enable_reporting = false
+          enable_service_discovery = false
+          exclude_unwind_tables = true
+          use_kerberos = false
+          enable_reading_list = false
+          EOF
+          gn gen out/Agent
+      - name: Build
+        run: |
+          cd $HOME/chromium/src
+          autoninja -C out/Agent chrome
+      - name: Package
+        run: |
+          cd $HOME/chromium/src/out/Agent
+          ./chrome --version || true
+          mkdir -p $HOME/pkg
+          cp -a chrome chrome_sandbox *.pak *.dat *.so locales resources.pak icudtl.dat v8_context_snapshot.bin $HOME/pkg/ 2>/dev/null || true
+          ls -la $HOME/pkg | head -30
+          tar -cJf $HOME/chromium-linux-x64-phase2.tar.xz -C $HOME pkg
+          ls -lh $HOME/chromium-linux-x64-phase2.tar.xz
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-linux-x64-phase2
+          path: ~/chromium-linux-x64-phase2.tar.xz
+          retention-days: 14
