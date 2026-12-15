@@ -1,10 +1,12 @@
-name: Build custom Chromium Linux x64 (phase2 strip)
+name: Build custom Chromium Linux x64 (phase2 strip, sccache)
 on:
   workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 355
+    env:
+      SCCACHE_GHA_ENABLED: "true"
     steps:
       - name: Free disk + swap
         run: |
@@ -15,6 +17,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq git python3 curl lsb-release file xz-utils zip > /dev/null
+      - name: sccache
+        uses: mozilla-actions/sccache-action@v0.0.7
       - name: depot_tools
         run: |
           git clone --depth 1 https://chromium.googlesource.com/chromium/tools/depot_tools.git $HOME/depot_tools
@@ -27,7 +31,7 @@ jobs:
         run: |
           cd $HOME/chromium/src
           mkdir -p out/Agent
-          cat > out/Agent/args.gn <<'EOF'
+          cat > out/Agent/args.gn <<'ARGS'
           target_os = "linux"
           target_cpu = "x64"
           is_debug = false
@@ -55,18 +59,20 @@ jobs:
           exclude_unwind_tables = true
           use_kerberos = false
           enable_reading_list = false
-          EOF
+          cc_wrapper = "sccache"
+          ARGS
           gn gen out/Agent
       - name: Build
         run: |
           cd $HOME/chromium/src
           autoninja -C out/Agent chrome
+          sccache --show-stats || true
       - name: Package
         run: |
           cd $HOME/chromium/src/out/Agent
           ./chrome --version || true
           mkdir -p $HOME/pkg
-          cp -a chrome chrome_sandbox *.pak *.dat *.so locales resources.pak icudtl.dat v8_context_snapshot.bin $HOME/pkg/ 2>/dev/null || true
+          cp -a chrome chrome_sandbox *.pak *.dat *.so locales icudtl.dat v8_context_snapshot.bin $HOME/pkg/ 2>/dev/null || true
           ls -la $HOME/pkg | head -30
           tar -cJf $HOME/chromium-linux-x64-phase2.tar.xz -C $HOME pkg
           ls -lh $HOME/chromium-linux-x64-phase2.tar.xz
