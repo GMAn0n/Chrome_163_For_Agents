@@ -6,11 +6,17 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 355
     env:
-      SCCACHE_GHA_ENABLED: "true"
+      SCCACHE_DIR: /tmp/sccache-cache
     steps:
       - name: Machine info
         run: |
           df -h /; sysctl -n machdep.cpu.brand_string hw.memsize; uname -m; xcodebuild -version
+      - name: sccache cache
+        uses: actions/cache@v4
+        with:
+          path: /tmp/sccache-cache
+          key: sccache-${{ runner.os }}-chromium-v1
+          restore-keys: sccache-${{ runner.os }}-
       - name: sccache
         uses: mozilla-actions/sccache-action@v0.0.7
       - name: depot_tools
