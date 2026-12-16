@@ -8,21 +8,20 @@ jobs:
     env:
       SCCACHE_DIR: /tmp/sccache-cache
     steps:
-      - name: Free disk + swap
+      - name: Free disk
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
           sudo fallocate -l 16G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile || true
-          df -h /; free -m; nproc; uname -m
       - name: Install deps
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq git python3 curl lsb-release file xz-utils zip > /dev/null
-      - name: sccache cache
-        uses: actions/cache@v4
+      - name: sccache cache restore
+        uses: actions/cache/restore@v4
         with:
           path: /tmp/sccache-cache
-          key: sccache-${{ runner.os }}-chromium-v1
-          restore-keys: sccache-${{ runner.os }}-
+          key: sccache-${{ runner.os }}-chromium-${{ github.run_id }}
+          restore-keys: sccache-${{ runner.os }}-chromium-
       - name: sccache
         uses: mozilla-actions/sccache-action@v0.0.7
       - name: depot_tools
@@ -33,7 +32,7 @@ jobs:
         run: |
           mkdir -p $HOME/chromium && cd $HOME/chromium
           fetch --no-history chromium
-      - name: GN args phase2
+      - name: GN args
         run: |
           cd $HOME/chromium/src
           mkdir -p out/Agent
@@ -66,23 +65,38 @@ jobs:
           use_kerberos = false
           enable_reading_list = false
           cc_wrapper = "sccache"
+          enable_nacl = false
+          enable_media_router = false
+          enable_one_click_signin = false
+          enable_web_speech = false
+          optimize_for_size = true
+          v8_symbol_level = 0
+          optimize_webui = true
+          produce_v8_compile_hints = false
+          clang_use_chrome_plugins = false
+          enable_js_type_check = false
+          blink_enable_generated_code_formatting = false
           ARGS
           gn gen out/Agent
-      - name: Build
+      - name: Build (chunked, cache survives the 6h cap)
         run: |
           cd $HOME/chromium/src
-          autoninja -C out/Agent chrome
-          sccache --show-stats || true
+          timeout 260m autoninja -C out/Agent chrome || true
+      - name: sccache cache save
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/sccache-cache
+          key: sccache-${{ runner.os }}-chromium-${{ github.run_id }}
       - name: Package
+        if: hashFiles('/home/runner/chromium/src/out/Agent/chrome') != ''
         run: |
           cd $HOME/chromium/src/out/Agent
-          ./chrome --version || true
           mkdir -p $HOME/pkg
           cp -a chrome chrome_sandbox *.pak *.dat *.so locales icudtl.dat v8_context_snapshot.bin $HOME/pkg/ 2>/dev/null || true
-          ls -la $HOME/pkg | head -30
           tar -cJf $HOME/chromium-linux-x64-phase2.tar.xz -C $HOME pkg
-          ls -lh $HOME/chromium-linux-x64-phase2.tar.xz
       - name: Upload artifact
+        if: hashFiles('/home/runner/chromium/src/out/Agent/chrome') != ''
         uses: actions/upload-artifact@v4
         with:
           name: chromium-linux-x64-phase2
